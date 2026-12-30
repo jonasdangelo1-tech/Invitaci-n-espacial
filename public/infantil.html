@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8e8ef">
+<title>Invitación infantil | New Project Toto</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#d9eff8,#f8dce9);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#40536c;min-height:100vh;padding:24px}.page{max-width:980px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.brand{font-weight:850;letter-spacing:-.04em;color:#3d4661}.brand span{color:#bd7da3}.back{color:#52627a;text-decoration:none;font-size:.9rem}.layout{display:grid;grid-template-columns:1fr .8fr;gap:22px;align-items:start}.invite{background:#fffaf5;border:3px dashed #e6a8c5;border-radius:28px;padding:34px 28px;text-align:center;box-shadow:0 18px 45px #52627a20;position:relative;overflow:hidden}.pill{display:inline-block;background:#f8e1ec;color:#a65e83;border-radius:99px;padding:7px 14px;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.stars{font-size:1.5rem;letter-spacing:12px;color:#e7adca;margin:12px 0}.invite h1{font-family:Georgia,serif;font-size:clamp(2.6rem,7vw,4.4rem);line-height:.98;color:#667c9b;margin:12px 0}.lead{font-family:Georgia,serif;font-size:1.2rem;color:#a46b88}.detail{background:#f5edf0;border-radius:18px;padding:18px;margin:22px 0;line-height:1.8}.detail strong{color:#5c6f8b}.message{font-family:Georgia,serif;font-style:italic;color:#946b83}.actions{display:grid;gap:10px}.action{display:block;text-decoration:none;border:0;border-radius:99px;padding:13px 18px;font-weight:750;background:#728eaa;color:white;text-align:center}.action.alt{background:#f1d9e5;color:#76536b}.note{font-size:.78rem;color:#887c87;margin-top:16px}.panel{background:#fff;border:1px solid #ffffffa8;border-radius:22px;padding:22px;box-shadow:0 12px 35px #52627a14}.panel h2{font-size:1.1rem;margin:0 0 6px}.panel p{font-size:.85rem;line-height:1.5;color:#7d7b89;margin:0 0 17px}.field{margin-bottom:12px}.field label{display:block;font-size:.78rem;font-weight:750;margin-bottom:5px}.field input{width:100%;padding:10px 11px;border:1px solid #e4dce3;border-radius:10px;font:inherit;color:#40536c}.hint{font-size:.74rem!important;margin-top:5px!important}.footer{text-align:center;font-size:.75rem;color:#66758a;margin-top:20px}
+@media(max-width:720px){body{padding:14px}.layout{grid-template-columns:1fr}.invite{padding:28px 18px}.top{gap:10px}.back{font-size:.8rem}}
+</style>
+</head>
+<body><main class="page">
+<header class="top"><div class="brand">NEW PROJECT <span>TOTO.</span></div><a class="back" href="/catalogo.html">← Volver al catálogo</a></header>
+<div class="layout">
+<section class="invite" aria-live="polite">
+<div class="pill">¡Estás invitado!</div><div class="stars">✦ ✧ ✦</div>
+<div class="lead">Vení a celebrar el cumple de</div><h1 id="vName">Mi nombre</h1>
+<div class="detail"><div>🎂 <strong id="vAge">¡Cumplo años!</strong></div><div>📅 <strong id="vDate">Sábado 20 de junio</strong></div><div>🕒 <strong id="vTime">16:00 hs</strong></div><div>📍 <strong id="vPlace">Salón de fiestas</strong></div></div>
+<p class="message" id="vMessage">¡Te espero para compartir una tarde increíble!</p>
+<div class="actions"><a class="action" id="rsvp" href="#" target="_blank" rel="noopener">Confirmar por WhatsApp</a><a class="action alt" id="map" href="#" target="_blank" rel="noopener">Ver ubicación</a></div>
+<div class="note">Esta es una invitación de demostración. Los datos se pueden personalizar.</div>
+</section>
+<aside class="panel"><h2>Personalizá la demo</h2><p>Modificá los campos y mirá cómo cambia la invitación en tiempo real. Los cambios no se guardan.</p>
+<div class="field"><label for="name">Nombre</label><input id="name" value="Mi nombre" maxlength="30"></div>
+<div class="field"><label for="age">Edad o título</label><input id="age" value="¡Cumplo 6 años!" maxlength="35"></div>
+<div class="field"><label for="date">Fecha</label><input id="date" value="Sábado 20 de junio" maxlength="40"></div>
+<div class="field"><label for="time">Horario</label><input id="time" value="16:00 hs" maxlength="25"></div>
+<div class="field"><label for="place">Lugar</label><input id="place" value="Salón de fiestas" maxlength="45"></div>
+<div class="field"><label for="message">Mensaje</label><input id="message" value="¡Te espero para compartir una tarde increíble!" maxlength="90"></div>
+<div class="field"><label for="phone">WhatsApp para confirmar (con código de país)</label><input id="phone" inputmode="tel" placeholder="Ej.: 54911XXXXXXXX"><p class="hint">Ingresá un número de prueba para habilitar la confirmación.</p></div>
+<div class="field"><label for="mapurl">Enlace de ubicación (Google Maps)</label><input id="mapurl" type="url" placeholder="https://maps.google.com/..."></div>
+</aside></div><div class="footer">New Project Toto · Modelo Infantil · Demo interactiva</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fields=['name','age','date','time','place','message'];
+function render(){fields.forEach(id=>{$('v'+id[0].toUpperCase()+id.slice(1)).textContent=$(id).value||'A definir'});const phone=$('phone').value.replace(/\D/g,'');const msg=encodeURIComponent('¡Hola! Confirmo mi asistencia al cumpleaños de '+($('name').value||'')+'.');$('rsvp').href=phone.length>=8?'https://wa.me/'+phone+'?text='+msg:'#';$('rsvp').style.opacity=phone.length>=8?'1':'.55';const url=$('mapurl').value.trim();$('map').href=/^https:\/\//i.test(url)?url:'#';$('map').style.opacity=/^https:\/\//i.test(url)?'1':'.55';}
+[...fields,'phone','mapurl'].forEach(id=>$(id).addEventListener('input',render));$('rsvp').addEventListener('click',e=>{if($('rsvp').getAttribute('href')==='#'){e.preventDefault();alert('Ingresá un número de WhatsApp válido en el panel para probar la confirmación.')}});$('map').addEventListener('click',e=>{if($('map').getAttribute('href')==='#'){e.preventDefault();alert('Agregá un enlace de Google Maps en el panel para probar la ubicación.')}});render();
+</script></body></html>
